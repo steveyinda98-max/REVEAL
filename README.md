@@ -4,7 +4,7 @@
 Information Systems Study Program · Faculty of Engineering and Informatics · Universitas Multimedia Nusantara (UMN)  
 Odd Semester, Academic Year 2026/2027
 
-## 📋 Overview
+## Overview
 
 REVEAL is an image restoration research project designed to recover the visual quality of Indonesian batik images affected by nine types of degradation. Batik patterns contain fine lines, complex ornaments, repetitive structures, and diverse colors. Degradation can obscure these details and reduce the usefulness of digital images for documentation, education, research, and cultural preservation.
 
@@ -27,31 +27,35 @@ The project begins with a supervised Residual U-Net baseline trained on paired d
 
 ### Key Features
 
-- **Multi-degradation restoration:** Gaussian blur, horizontal motion blur, Gaussian noise, salt-and-pepper noise, low brightness, low contrast, JPEG compression, downsampling, and occlusion.
-- **Dataset curation:** exact and perceptual duplicate detection, image readability auditing, exploratory data analysis (EDA), standardized RGB preprocessing, and reproducible manifests.
-- **Supervised baseline:** a lightweight three-scale Residual U-Net with skip connections and residual RGB correction.
-- **Degradation-specific restoration:** dedicated conventional and pretrained neural methods, with validation-based selection.
-- **Content-aware evaluation:** excludes white padding from restoration loss and evaluation; uses structural, pixel-level, and degradation-specific metrics.
-- **Interactive application:** Streamlit interface supporting image upload, automatic/manual degradation selection, restoration, before-and-after comparison, and result download.
-- **Studio Motif:** supports digital exploration of batik-inspired patterns using motif families, color palettes, repetition, arrangement, and seed-controlled variation.
+| Feature | Description |
+|---|---|
+| Multi-degradation restoration | Gaussian blur, horizontal motion blur, Gaussian noise, salt-and-pepper noise, low brightness, low contrast, JPEG compression, downsampling, and occlusion |
+| Dataset curation | Exact and perceptual duplicate detection, image readability checks, exploratory data analysis (EDA), RGB preprocessing, and reproducible manifests |
+| Supervised baseline | Lightweight three-scale Residual U-Net with skip connections and residual RGB correction |
+| Degradation-specific restoration | Conventional and pretrained neural methods selected on validation data |
+| Content-aware evaluation | White padding excluded from the loss and evaluation. Metrics cover pixels, structure, detail, and degradation-specific errors |
+| Streamlit application | Image upload, automatic or manual degradation selection, restoration, before-and-after comparison, and result download |
+| Studio Motif | Pattern exploration using motif families, palettes, repetition, arrangement, and seed-controlled variation |
 
-## 🎯 Key Contributions
+## Key Contributions
 
-1. A curated collection of batik images assembled by the team through manual collection and automated web scraping, with 4,554 reproducible synthetic degradation–reference pairs.
-2. A source-level data split that keeps all degraded variants of each original image in the same subset, reducing cross-split leakage.
-3. A controlled baseline comparison across nine degradation categories, identifying the limitations of a general-purpose Residual U-Net.
-4. A hybrid restoration framework developed through 34 experimental stages, including stages where the previous method was retained after validation.
-5. A final method selection combining five conventional approaches, three deep-learning approaches, and one integrated approach, as categorized in the project report.
-6. Quantitative and qualitative evaluation of intensity, structure, texture, and local restoration quality, with an interactive application demonstrating the research outcomes.
+| Area | Contribution |
+|---|---|
+| Data collection | Team-curated batik images collected manually and through web scraping, with 4,554 reproducible degraded–clean pairs |
+| Data splitting | All degraded variants of a source image stay in the same subset to reduce leakage |
+| Baseline | A controlled comparison of Residual U-Net across nine degradation categories |
+| Method selection | 34 experimental stages, including trials that retained the previous method after validation |
+| Final framework | Five conventional approaches, three deep-learning approaches, and one integrated approach, as categorized in the report |
+| Evaluation and deployment | Quantitative metrics, visual analysis, and a Streamlit application |
 
-## 🏗️ Project Architecture / Research Workflow
+## Project Architecture / Research Workflow
 
 REVEAL follows the six phases of the Cross-Industry Standard Process for Data Mining (CRISP-DM). The experimental implementation is organized into two notebooks.
 
 ```mermaid
 flowchart TD
-    A["1. Business Understanding<br/>Batik preservation and nine degradation types"] --> B["2. Data Understanding<br/>527 collected images; quality audit and EDA"]
-    B --> C["3. Data Preparation<br/>506 RGB images; 4,554 pairs; source-level split"]
+    A["1. Business Understanding<br/>Batik preservation and nine degradation types"] --> B["2. Data Understanding<br/>527 collected images<br/>Quality audit and EDA"]
+    B --> C["3. Data Preparation<br/>506 RGB images and 4,554 pairs<br/>Source-level split"]
     C --> D["4. Modeling<br/>Train Residual U-Net baseline"]
     D --> E["5. Evaluation<br/>Baseline PSNR, SSIM and visual analysis"]
     E --> F["34 experimental stages<br/>Conventional, neural and hybrid candidates"]
@@ -59,8 +63,8 @@ flowchart TD
     G --> H["Test evaluation and comparison<br/>PSNR, SSIM and additional metrics"]
     H --> I["6. Deployment<br/>Streamlit restoration and Studio Motif"]
     G -. "Refine candidates" .-> F
-    classDef warm fill:#FFF3E3,stroke:#99522F,color:#532A17;
-    class A,B,C,D,E,F,G,H,I warm;
+    classDef warm fill:#FFF3E3,stroke:#99522F,color:#532A17
+    class A,B,C,D,E,F,G,H,I warm
 ```
 
 | CRISP-DM phase | Main activities | Output |
@@ -76,8 +80,8 @@ flowchart TD
 
 | Notebook | Parts | Scope |
 |---|---|---|
-| `REVEAL_(Tahap_1_Kurasi_Dataset)(2).ipynb` | A–F | Duplicate detection, renumbering, audit, EDA, clean preprocessing and export |
-| `REVEAL_(Tahap_2_Restorasi_Batik)(2).ipynb` | G–L | Pair generation, splitting, training, baseline evaluation, specialized experiments and final results |
+| [REVEAL_(Tahap_1_Kurasi_Dataset).ipynb](./REVEAL_%28Tahap_1_Kurasi_Dataset%29.ipynb) | A–F | Duplicate detection, renumbering, audit, EDA, clean preprocessing and export |
+| [REVEAL_(Tahap_2_Restorasi_Batik).ipynb](./REVEAL_%28Tahap_2_Restorasi_Batik%29.ipynb) | G–L | Pair generation, splitting, training, baseline evaluation, specialized experiments and final results |
 
 ### Application workflow
 
@@ -90,13 +94,13 @@ flowchart LR
     D --> E
     E --> F[Display before and after]
     F --> G[Download restored image]
-    classDef warm fill:#FFF3E3,stroke:#99522F,color:#532A17;
-    class A,B,C,D,E,F,G warm;
+    classDef warm fill:#FFF3E3,stroke:#99522F,color:#532A17
+    class A,B,C,D,E,F,G warm
 ```
 
 Studio Motif is a separate pattern-exploration feature; it is not part of the supervised restoration benchmark.
 
-## 🚀 Installation
+## Installation
 
 ### Requirements
 
@@ -140,12 +144,19 @@ PyTorch installation may require a CUDA-specific build appropriate to the machin
 
 ### Execution order
 
-1. Obtain the source images using the dataset link below. Keep a backup because Stage 1 moves suspected duplicates and renumbers source files.
-2. Open the Stage 1 notebook, adjust `local_project_folder` for local execution or `handoff_folder` and `dataset_path` for Google Colab, and place source PNG images in the configured dataset directory.
-3. Run Parts A–F. Part F generates `REVEAL_Tahap2_Data.zip` containing clean images and the metadata needed by Stage 2.
-4. Place the exported ZIP (or an extracted folder named `REVEAL_Tahap2_Data`) in the Stage 2 project directory. For Google Colab, update `CUSTOM_DRIVE_PATH` to the location of the package in Google Drive.
-5. Optionally place a compatible `REVEAL_Tahap2_Hasil.zip` in the same directory to reuse saved results. The notebook checks dataset identity before restoring archived outputs.
-6. Open the Stage 2 notebook and run Parts G–L in order. The notebook creates missing degraded pairs, splits data, trains or loads the baseline, evaluates specialized methods, and exports result tables and figures.
+| Goal | Steps |
+|---|---|
+| Run Stage 1 from the source images | Download the [project dataset from Google Drive](https://drive.google.com/drive/folders/1uVtlBvLOo4W_HT45GNEHRsZPWoPARCye). Keep a backup because Stage 1 moves duplicate candidates and renumbers source files. Set the project path in the notebook, put the source PNGs in the configured dataset folder, and run Parts A–F. Section F.1 exports `REVEAL_Tahap2_Data.zip`. |
+| Run Stage 2 with the prepared dataset | Download `REVEAL_Tahap2_Data.zip` from the repository's Releases tab, or use the package exported by F.1. Put the ZIP in the folder configured by `CUSTOM_DRIVE_PATH` in Colab. For local execution, use the Stage 2 project directory. An extracted folder named `REVEAL_Tahap2_Data` is also supported. Run Parts G–L. |
+| Reuse saved Stage 2 results | Place a compatible `REVEAL_Tahap2_Hasil.zip` in the same project directory if you have one. The notebook checks dataset identity before restoring archived outputs. |
+
+```mermaid
+flowchart LR
+    A["Source images<br/>Google Drive"] --> B["Stage 1<br/>Curate and export"]
+    B --> C["Stage 2 data ZIP<br/>GitHub Releases or Stage 1 export"]
+    C --> D["Stage 2<br/>Restore and evaluate"]
+    D --> E["Tables, figures, and checkpoints"]
+```
 
 ### Main technologies
 
@@ -158,7 +169,7 @@ PyTorch installation may require a CUDA-specific build appropriate to the machin
 | Evaluation | scikit-image, NumPy, Pandas, Matplotlib |
 | Deployment (report) | Streamlit |
 
-## 📊 Dataset Preparation
+## Dataset Preparation
 
 ### REVEAL Batik Image Restoration Dataset
 
@@ -180,13 +191,15 @@ The team collected 527 digital batik images from Pinterest, Unsplash, Pixabay, V
 
 ### Stage 1: Curation and EDA
 
-- Detect exact duplicates using SHA-256 and visually similar candidates using perceptual hashing (pHash). The implemented threshold is Hamming distance ≤ 6. Similar motifs are not necessarily identical; perceptual matching is a heuristic.
-- Move duplicates and near-duplicates to `duplicates_removed/`, renumber retained files, and audit image integrity and pixel readability.
-- Analyze dimensions, aspect ratios, resolution, file sizes, color modes, RGB channel means, brightness, contrast, entropy, and edge strength.
-- Analyze dominant color and color proportions using 11 HSV-based color families, and estimate horizontal/vertical pattern repetition.
-- Provide a manual annotation table for motif and arrangement categories. The supplied Stage 1 output records **0 completed motif annotations**; consequently, the annotation schema should not be mistaken for a fully labeled dataset.
-- Convert to RGB, resize using Lanczos while preserving the original aspect ratio, center on a white 256 × 256 canvas, and record padding and original dimensions. Save standardized PNGs separately from their source images.
-- Export `preprocessing_manifest.csv`, `clean_metadata.csv`, `motif_annotations.csv`, and the clean image bundle for Stage 2.
+| Process | Description |
+|---|---|
+| Duplicate checks | SHA-256 identifies identical files. Perceptual hashing (pHash) flags visually similar candidates at a Hamming distance of 6 or less |
+| File curation | Move duplicate candidates to `duplicates_removed/`, renumber retained files, and audit image integrity and readability |
+| Exploratory data analysis | Measure dimensions, aspect ratios, resolution, file size, color modes, RGB means, brightness, contrast, entropy, and edge strength |
+| Color and pattern analysis | Summarize color proportions across 11 HSV-based families and estimate horizontal and vertical pattern repetition |
+| Motif annotation | Read the existing CSV in C.21 when available. A new sheet starts with unreviewed labels. The notebook checks filenames and SHA-256 values against the source images |
+| Image standardization | Convert to RGB, resize with Lanczos while preserving aspect ratio, and center on a white 256 × 256 canvas. Record original dimensions and padding |
+| Stage 2 export | Include clean images, `preprocessing_manifest.csv`, `clean_metadata.csv`, and `motif_annotations.csv` in the data ZIP |
 
 ### Stage 2: Synthetic degradation
 
@@ -206,7 +219,7 @@ The notebook generates one version of each degradation for each clean source. A 
 
 The generated pairs simulate individual degradations, rather than simultaneous real-world combinations.
 
-![Examples of synthetic degradation from the Stage 2 notebook](REVEAL_README_assets/degradation_examples_1.png)
+Part G.3 of the [Stage 2 notebook](./REVEAL_%28Tahap_2_Restorasi_Batik%29.ipynb) shows examples of the synthetic degradations.
 
 ### Dataset split
 
@@ -253,7 +266,7 @@ degraded/
 
 The file names of clean and degraded images correspond to each other. Reports are stored separately under `hasil/` with dataset-version-specific subdirectories.
 
-## 🏋️ Training
+## Training
 
 ### Residual U-Net architecture
 
@@ -291,9 +304,7 @@ flowchart LR
 
 In Stage 2, Part I runs baseline training. The `MODE_MODEL` setting supports `auto`, `train`, `resume`, and `reuse`. The default `auto` mode reuses completed compatible checkpoints when available; otherwise it trains a model. `MORE_EPOCHS` can be set to a positive integer to change the number of additional training epochs. Do not reuse a checkpoint for a different dataset or experimental configuration.
 
-The report records a 15-epoch run with its best validation MAE of **0.06147** at epoch 15 and training MAE of **0.06318**. The saved output in the supplied Stage 2 notebook is a separate execution: its best checkpoint occurs at epoch 14 (validation MAE **0.06161**). The curve below represents that supplied notebook execution, not the report run.
-
-![Residual U-Net training and validation MAE from the supplied notebook](REVEAL_README_assets/training_curve_1.png)
+The report records a 15-epoch run with its best validation MAE of **0.06147** at epoch 15 and training MAE of **0.06318**. The saved output in the supplied Stage 2 notebook is a separate execution: its best checkpoint occurs at epoch 14 (validation MAE **0.06161**). Part I of the Stage 2 notebook shows the curve from the saved notebook execution.
 
 ### Final restoration methods
 
@@ -313,7 +324,7 @@ The framework selects methods by degradation rather than assuming that one archi
 
 DnCNN, Wiener filtering, ridge correction, non-local means, back-projection, and other variants are investigated during the experiments; they are not all final deployed methods. The notebooks download required pretrained weights when unavailable locally. SwinIR experiments also include batik-specific adaptation and per-scale candidate selection.
 
-## 📈 Results
+## Results
 
 ### Evaluation protocol
 
@@ -357,21 +368,21 @@ The selected final methods agree with the report and the final scores are very c
 
 ### Key findings
 
-- The official final methods improve both PSNR and SSIM across all nine degradation categories relative to the Residual U-Net baseline.
-- Low brightness shows the largest PSNR improvement (+16.29584 dB), while motion blur shows the largest SSIM improvement (+0.36974).
-- Occlusion illustrates a metric trade-off: LaMa with pattern donors was selected despite a lower PSNR than an earlier multi-donor trial, considering structural similarity and local missing-area reconstruction error. The selected method reports missing-area MAE of 0.11628.
-- Gaussian blur and downsampling remain difficult, especially where fine details or high-frequency information have been lost.
-- The study supports degradation-specific selection on this dataset; it does not establish superiority over every external restoration method or on naturally damaged images.
+| Finding | Evidence |
+|---|---|
+| Improvement across nine degradations | All final methods improved both PSNR and SSIM against the Residual U-Net baseline in the official report |
+| Largest PSNR gain | Low brightness improved by 16.29584 dB |
+| Largest SSIM gain | Motion blur improved by 0.36974 |
+| Occlusion trade-off | The final LaMa and pattern-donor method prioritized structural similarity and local reconstruction. It recorded a missing-area MAE of 0.11628 |
+| Difficult cases | Gaussian blur and downsampling remain challenging where fine detail has been lost |
+| Scope | The findings describe degradation-specific selection on the REVEAL dataset with synthetic damage |
 
 ### Visual restoration results
 
-The following galleries are extracted from the saved output of the supplied Stage 2 notebook (Part L.3), without regenerating the batik images. They compare degraded input, baseline output, selected restoration output, and clean reference. They correspond to the notebook execution, not necessarily the exact report checkpoint.
-
-![Restoration gallery 1](REVEAL_README_assets/restoration_gallery_1.png)
-
-![Restoration gallery 2](REVEAL_README_assets/restoration_gallery_2.png)
-
-![Restoration gallery 3](REVEAL_README_assets/restoration_gallery_3.png)
+| Notebook section | What to compare |
+|---|---|
+| Part G.3 in [Stage 2](./REVEAL_%28Tahap_2_Restorasi_Batik%29.ipynb) | Clean batik images and examples of the nine synthetic degradations |
+| Part L.3 in [Stage 2](./REVEAL_%28Tahap_2_Restorasi_Batik%29.ipynb) | Degraded input, Residual U-Net output, selected restoration, and clean reference from the saved notebook run |
 
 ### Deployment results
 
@@ -385,30 +396,21 @@ The report documents the Streamlit implementation on pages 49–51, including au
 - Inpainting and super-resolution can estimate missing information but cannot guarantee exact recovery of the original cultural motif.
 - Future work should improve Gaussian blur and downsampling restoration, assess mixed degradations and external data, and include batik-expert evaluation of structural and cultural authenticity.
 
-## 🗂️ Project Structure
+## Project Structure
 
-The reviewed project deliverables consist of two notebooks and the final report. The following layout shows the supplied files and the runtime artifacts generated or optionally reused by the notebooks. It does not assume that unprovided scripts exist in the repository.
+| Location | File or folder | Purpose |
+|---|---|---|
+| GitHub Code | `README.md` | Project overview and instructions |
+| GitHub Code | [REVEAL_(Tahap_1_Kurasi_Dataset).ipynb](./REVEAL_%28Tahap_1_Kurasi_Dataset%29.ipynb) | Stage 1 curation, EDA, preprocessing, and export |
+| GitHub Code | [REVEAL_(Tahap_2_Restorasi_Batik).ipynb](./REVEAL_%28Tahap_2_Restorasi_Batik%29.ipynb) | Stage 2 restoration experiments and evaluation |
+| GitHub Releases | `REVEAL_Tahap2_Data.zip` | Prepared data required to run Stage 2 independently |
+| Google Drive | [Project dataset folder](https://drive.google.com/drive/folders/1uVtlBvLOo4W_HT45GNEHRsZPWoPARCye) | Source images for running Stage 1 |
+| Stage 2 runtime | `runtime/` locally or `/content/REVEAL_Tahap2` in Colab | Extracted dataset and generated degraded pairs |
+| Project output | `hasil/` | Reports, figures, and model checkpoints |
 
-```text
-REVEAL/
-├── README.md
-├── REVEAL_(Tahap_1_Kurasi_Dataset)(2).ipynb
-├── REVEAL_(Tahap_2_Restorasi_Batik)(2).ipynb
-├── REVEAL_Week 14_Report (1)(1).pdf
-├── REVEAL_README_assets/          # Images extracted from notebook outputs
-├── dataset/                      # Local Stage 1 input and generated artifacts
-│   ├── clean/
-│   ├── duplicates_removed/
-│   └── reports/
-├── REVEAL_Tahap2_Data.zip        # Generated by Stage 1
-├── REVEAL_Tahap2_Hasil.zip       # Optional compatible saved results archive
-├── runtime/                      # Local Stage 2 data, versioned by dataset
-└── hasil/                        # Stage 2 reports, figures and checkpoints
-```
+Stage 2 stores `source_split.csv`, `pair_split.csv`, `training_history.csv`, `best_unet.pt`, `last_checkpoint.pt`, and test metric CSVs in its experiment directories. The directory depends on the dataset version and whether Stage 2 loads an archive or runs a new experiment.
 
-Stage 2 stores `source_split.csv`, `pair_split.csv`, `training_history.csv`, `best_unet.pt`, `last_checkpoint.pt`, and per-pair/per-degradation test metric CSVs in its experiment directories. Directory names vary depending on the dataset key and whether the notebook uses an archive or trains a new run. In Colab, the runtime directory is `/content/REVEAL_Tahap2`.
-
-## 📚 References
+## References
 
 ### Research background and related work
 
@@ -430,13 +432,13 @@ The Stage 2 notebook includes the following method references:
 
 Pretrained weight sources used in the notebook include [KAIR](https://github.com/cszn/KAIR), [FBCNN](https://github.com/jiaxi-jiang/FBCNN), [SwinIR](https://github.com/JingyunLiang/SwinIR), and [simple-lama-inpainting](https://github.com/enesmsahin/simple-lama-inpainting). The original report contains the full bibliography. Bibliographic details are reproduced from the report and notebook rather than independently reverified.
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 The REVEAL team acknowledges the **Big Data Lab, Information Systems Study Program, Universitas Multimedia Nusantara (UMN)**, and the guidance of **Monica Evelin Johan, S.Kom., M.M.S.I.**, course lecturer. The team also acknowledges the original image creators and providers, and the authors of the restoration methods and open-source tools used in the experiments.
 
 As disclosed in the final report, GPT and Gemini supported brainstorming, writing refinement, and planning Python workflows for data preparation, preprocessing, and EDA.
 
-## 📧 Contact
+## Contact
 
 ### REVEAL Team
 
@@ -449,6 +451,6 @@ As disclosed in the final report, GPT and Gemini supported brainstorming, writin
 
 **Contact:** [steve.yinda@student.umn.ac.id](mailto:steve.yinda@student.umn.ac.id)
 
-## 📜 License and usage
+## License and usage
 
 No project license or blanket permission to redistribute the collected images was specified in the supplied materials. The rights of the original image creators and the separate terms of pretrained models and third-party libraries must be respected. This academic project documentation does not grant redistribution rights to third-party materials.
